@@ -237,7 +237,7 @@ cursor:pointer;
 <body>
 
 <header>
-<h1>Multiple Inheritance & Class Modifiers (Sealed, Base, Final)</h1>
+<h1>Multiple Inheritance & Class Modifiers</h1>
 <p>Marsya Dwi Lintang | 251410028 | SI2A</p>
 </header>
 
@@ -251,7 +251,7 @@ Polimorfisme adalah kemampuan objek memiliki banyak bentuk, sedangkan abstraksi 
 </div>
 
 <div class="card">
-<h2>Multiple Inheritance dengan Mixin</h2>
+<h2>1.  Multiple Inheritance dengan Mixin</h2>
 <p>Multiple inheritance adalah konsep di mana sebuah class dapat memiliki lebih dari satu kemampuan dari class lain. Di Dart, hal ini tidak menggunakan inheritance biasa, tetapi menggunakan mixin untuk menggabungkan beberapa fungsi ke dalam satu class tanpa membuat struktur yang kompleks.
 
 Contoh:
@@ -301,13 +301,70 @@ void main() {
 </div>
   
 <div class="card">
-<h2>02. Tujuan Enkapsulasi</h2>
-<ul>
-<li>Melindungi data</li>
-<li>Mengontrol akses terhadap data</li>
-<li>Membuat program lebih aman</li>
-<li>Di Dart dilakukan dengan: Private Field (_), Getter, dan Setter</li>
-</ul>
+<h2>02. Mixin dengan State</h2>
+<p>Mixin tidak hanya berisi method, tetapi juga dapat memiliki properti (state). Dengan adanya state, kita bisa menyimpan kondisi suatu objek, seperti apakah sedang terbang atau berenang, sehingga perilaku objek menjadi lebih realistis.</p>
+</div>
+
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+// Nama  : Marsya Dwi Lintang
+// NIM   : 251410028
+// Kelas : SI2A
+
+mixin CanFly {
+  bool _isFlying = false;
+
+  void fly() {
+    if (!_isFlying) {
+      _isFlying = true;
+      print('Started flying!');
+    } else {
+      print('Already flying!');
+    }
+  }
+
+  void land() {
+    if (_isFlying) {
+      _isFlying = false;
+      print('Landed!');
+    } else {
+      print('Already on the ground!');
+    }
+  }
+}
+
+mixin CanSwim {
+  bool _isSwimming = false;
+
+  void swim() {
+    if (!_isSwimming) {
+      _isSwimming = true;
+      print('Started swimming!');
+    } else {
+      print('Already swimming!');
+    }
+  }
+}
+
+class Bird with CanFly {}
+class Duck extends Bird with CanSwim {}
+
+void main() {
+  Duck duck = Duck();
+  duck.fly();
+  duck.fly();
+  duck.swim();
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/cc8dfdcaa0338cb1133fdce883d3daa9?run=true')">Lihat DartPad</button>
 </div>
 
 <div class="card">
