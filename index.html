@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Multiple Inheritance & Class Modifiers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#070a44;
+color:white;
+padding:40px 20px;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+margin-bottom:50px;
+}
+
+header h1{
+font-size:42px;
+font-weight:700;
+}
+
+header p{
+opacity:0.8;
+margin-top:10px;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:1100px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:30px;
+}
+
+/* CARD */
+
+.card{
+background:#1c1f6e;
+padding:30px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* TITLE */
+
+.card h2{
+color:#78dcff;
+margin-bottom:10px;
+}
+
+/* TEXT */
+
+.card p{
+line-height:1.7;
+opacity:0.9;
+margin-bottom:10px;
+}
+
+/* LIST */
+
+ul{
+margin-left:20px;
+line-height:1.7;
+margin-top:10px;
+}
+
+/* BUTTON */
+
+.btn{
+display:inline-block;
+margin-top:10px;
+padding:8px 14px;
+background:#00aaff;
+color:white;
+border-radius:8px;
+text-decoration:none;
+font-size:14px;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#008ecc;
+}
+
+/* POPUP */
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.popup-content{
+width:90%;
+max-width:1200px;
+height:85%;
+background:#111;
+border-radius:12px;
+position:relative;
+overflow:hidden;
+}
+
+.popup iframe{
+width:100%;
+height:100%;
+border:none;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:18px;
+font-size:30px;
+color:white;
+cursor:pointer;
+}
+
+/* CODE BOX */
+
+/* PREVIEW SOURCE CODE */
+
+.code-box{
+background:#000;
+padding:30px;
+border-radius:20px;
+width:100%;
+max-width:650px;
+margin:20px auto;
+box-shadow:0 0 25px rgba(0,255,200,0.3);
+border:3px solid #3df5d4;
+}
+
+/* Judul kotak */
+
+.code-box h3{
+text-align:center;
+margin-bottom:20px;
+color:#ffd56b;
+font-size:18px;
+letter-spacing:1px;
+}
+
+/* Text kode */
+
+pre{
+color:#00ff9d;
+font-family:monospace;
+font-size:15px;
+line-height:1.6;
+
+white-space:pre-wrap;
+word-break:break-word;
+overflow-x:auto;
+}
+
+@media(max-width:768px){
+
+header h1{
+font-size:30px;
+}
+
+.popup-content{
+height:90%;
+width:95%;
+}
+
+}
+
+<head>
+
+<style>
+
+.code-box{
+background:black;
+padding:25px;
+border-radius:20px;
+width:350px;
+margin:auto;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+border:2px solid #00cfff;
+}
+
+.code-box h3{
+color:#ccc;
+text-align:center;
+margin-bottom:15px;
+}
+
+pre{
+color:#00cfff;
+font-family:monospace;
+font-size:14px;
+text-shadow:0 0 5px #00cfff;
+}
+
+.run{
+margin-top:20px;
+background:gold;
+border:none;
+padding:15px 40px;
+border-radius:40px;
+font-weight:bold;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Multiple Inheritance & Class Modifiers (Sealed, Base, Final)</h1>
+<p>Marsya Dwi Lintang | 251410028 | SI2A</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Pengertian Polimorfisme & Abstraksi</h2>
+<p>
+Polimorfisme adalah kemampuan objek memiliki banyak bentuk, sedangkan abstraksi adalah proses menyembunyikan detail implementasi dan hanya menampilkan bagian penting dalam program.
+</p>
+</div>
+
+<div class="card">
+<h2>Multiple Inheritance dengan Mixin</h2>
+<p>Multiple inheritance adalah konsep di mana sebuah class dapat memiliki lebih dari satu kemampuan dari class lain. Di Dart, hal ini tidak menggunakan inheritance biasa, tetapi menggunakan mixin untuk menggabungkan beberapa fungsi ke dalam satu class tanpa membuat struktur yang kompleks.
+
+Contoh:
+
+Burung bisa terbang
+Bebek bisa terbang dan berenang</p>
+
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+// Nama  : Marsya Dwi Lintang
+// NIM   : 251410028
+// Kelas : SI2A
+
+mixin CanFly {
+  void fly() {
+    print('Can fly!');
+  }
+}
+
+mixin CanSwim {
+  void swim() {
+    print('Can swim!');
+  }
+}
+
+class Bird with CanFly {}
+class Duck extends Bird with CanSwim {}
+
+void main() {
+  Bird bird = Bird();
+  bird.fly();
+
+  Duck duck = Duck();
+  duck.fly();
+  duck.swim();
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/2933747b7fd24800fd79d5390a2b8fb3?run=true')">Lihat DartPad</button>
+</div>
+  
+<div class="card">
+<h2>02. Tujuan Enkapsulasi</h2>
+<ul>
+<li>Melindungi data</li>
+<li>Mengontrol akses terhadap data</li>
+<li>Membuat program lebih aman</li>
+<li>Di Dart dilakukan dengan: Private Field (_), Getter, dan Setter</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>1. Constructor Mobil</h2>
+<p>Constructor adalah method khusus pada class yang digunakan untuk membuat objek dan menginisialisasi nilai awal atribut.</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+// Nama  : Marsya Dwi Lintang
+// NIM   : 251410028
+// Kelas : SI2A
+
+
+import 'dart:convert';
+
+class Mobil {
+  String? merk;
+  int? tahun;
+
+  // Parameterized constructor
+  Mobil(this.merk, this.tahun);
+
+  // Named constructor
+  Mobil.baru() {
+    merk = 'Toyota';
+    tahun = 2023;
+  }
+
+  // Named constructor dengan parameter
+  Mobil.dariJson(Map<String, dynamic> json) {
+    merk = json['merk'];
+    tahun = json['tahun'];
+  }
+
+  @override
+  String toString() {
+    return 'Mobil{merk: $merk, tahun: $tahun}';
+  }
+}
+
+void main() {
+  print('--- Demonstrasi Class Mobil ---');
+
+  var mobilA = Mobil('Honda', 2020);
+  print('Mobil A: $mobilA');
+
+  var mobilB = Mobil.baru();
+  print('Mobil B: $mobilB');
+
+  String jsonString = '{"merk": "Suzuki", "tahun": 2021}';
+  Map<String, dynamic> jsonData = jsonDecode(jsonString);
+  var mobilC = Mobil.dariJson(jsonData);
+  print('Mobil C: $mobilC');
+
+  Map<String, dynamic> anotherJsonData = {'merk': 'Mitsubishi', 'tahun': 2022};
+  var mobilD = Mobil.dariJson(anotherJsonData);
+  print('Mobil D: $mobilD');
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/7cf3b434e898084aa16d711f9069bd70?run=true')">Lihat DartPad</button>
+</div>
+
+<div class="card">
+<h2>2. Constant Constructor</h2>
+<p>Constant constructor digunakan untuk membuat objek konstan sehingga nilai objek tidak dapat diubah setelah dibuat.</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+//Nama : Marsya Dwi Lintang
+//NIM  : 251410028
+//Kelas: SI2A
+
+class Warna {
+  final int r, g, b;
+  const Warna(this.r, this.g, this.b);
+
+  @override
+  String toString() {
+    return 'Warna(r: $r, g: $g, b: $b)';
+  }
+}
+
+void main() {
+  const merah = Warna(255, 0, 0);
+  const merahLagi = Warna(255, 0, 0);
+
+  print(merah);
+  print(merahLagi);
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/40cdc2f435ceca07ddaca0c3131d94c6?run=true')">Lihat DartPad</button>
+</div>        
+
+<div class="card">
+<h2>3. Initializer List</h2>
+<p>Initializer list digunakan untuk menginisialisasi variabel sebelum constructor dijalankan.</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+//Nama : Marsya Dwi Lintang
+//NIM  : 251410028
+//Kelas: SI2A
+
+class Titik {
+  final double x, y;
+
+  Titik(double x, double y)
+      : x = x.abs(),
+        y = y.abs() {
+    print('Titik dibuat di (${this.x}, ${this.y})');
+  }
+}
+
+void main() {
+  var titik1 = Titik(3.0, 4.0);
+  print('Titik 1: x=${titik1.x}, y=${titik1.y}');
+
+  var titik2 = Titik(-5.0, 10.0);
+  print('Titik 2: x=${titik2.x}, y=${titik2.y}');
+
+  var titik3 = Titik(-1.5, -2.5);
+  print('Titik 3: x=${titik3.x}, y=${titik3.y}');
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/607f6fe45706915f6be46629fb1303c9?run=true')">Lihat DartPad</button>
+</div>
+
+<div class="card">
+<h2>Praktik 1:Multiple Constructor</h2>
+<p>Program ini membuat class Mahasiswa yang memiliki beberapa constructor,
+yaitu constructor default dan named constructor (dariMap() dan tanpaNama()). 
+Tujuannya agar objek mahasiswa bisa dibuat dengan cara yang berbeda. Pada program dibuat 3 objek mahasiswa menggunakan masing-masing constructor.</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+//Nama : Marsya Dwi Lintang
+//NIM  : 251410028
+//Kelas: SI2A
+
+class Mahasiswa {
+  String nama;
+  int umur;
+
+  // Constructor default
+
+  Mahasiswa(this.nama, this.umur);
+
+  Mahasiswa.dariMap(Map<String, dynamic> data)
+      : nama = data['nama'],
+        umur = data['umur'];
+
+  Mahasiswa.tanpaNama(this.umur) : nama = "Tanpa Nama";
+
+  void tampilkan() {
+    print("Nama: $nama");
+    print("Umur: $umur");
+    print("----------------");
+  }
+}
+
+void main() {
+
+  var mhs1 = Mahasiswa("Marsya", 20);
+ 
+  var mhs2 = Mahasiswa.dariMap({
+    "nama": "Lintang",
+    "umur": 21
+  });
+
+  var mhs3 = Mahasiswa.tanpaNama(19);
+  mhs1.tampilkan();
+  mhs2.tampilkan();
+  mhs3.tampilkan();
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/a8c5f02228b860bd1fffe3fcb5cdf7d8?run=true')">Lihat Dartpad</button>
+</div>
+  
+<div class="card">
+<h2>4. Private Variable</h2>
+<p>Private variable adalah variabel yang hanya dapat diakses di dalam class dengan menggunakan tanda underscore (_).</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+// Nama  : Marsya Dwi Lintang
+// NIM   : 251410028
+// Kelas : SI2A
+
+class Person {
+  String _name;
+  int age;
+
+  Person(this._name, this.age);
+}
+
+void main() {
+
+  Person person = Person("Marsya", 20);
+
+  print(person._name);
+  print(person.age);
+
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/adccd4fbb13219cc689274f6de55bf79?run=true')">Lihat DartPad</button>
+</div>
+
+<div class="card">
+<h2>5. Getter</h2>
+<p>Getter adalah method yang digunakan untuk mengambil nilai dari variabel private.</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+// Nama  : Marsya Dwi Lintang
+// NIM   : 251410028
+// Kelas : SI2A
+
+class Person {
+  String _name;
+  int age;
+
+  Person(this._name, this.age);
+
+  String get getName1 {
+    return _name;
+  }
+
+  String getName() {
+    return _name;
+  }
+}
+
+void main() {
+  Person person = Person("Marsya", 19);
+
+  print(person.age);
+  print(person.getName());
+  print(person.getName1);
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/884cf73ac193f066ca179710db4ebc68?run=true')">Lihat DartPad</button>
+</div>
+
+<div class="card">
+<h2>6. Setter</h2>
+<p>Setter adalah method yang digunakan untuk mengubah nilai dari variabel private.</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+// Nama  : Marsya Dwi Lintang
+// NIM   : 251410028
+// Kelas : SI2A
+
+class Person {
+  String _name;
+  int age;
+
+  Person(this._name, this.age);
+
+  set setName1(String name) {
+    _name = name;
+  }
+
+  void setName(String name) {
+    _name = name;
+  }
+
+  String getName() {
+    return _name;
+  }
+}
+
+void main() {
+  Person person = Person("Marsya", 20);
+
+  person.setName('Dwi');
+  print(person.getName());
+
+  person.setName1 = 'Lintang';
+  print(person.getName());
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/29daa42f713a908e2f0a38c69fbcfbe5?run=true')">Lihat DartPad</button>
+</div>
+
+<div class="card">
+<h2>7. Getter & Setter dengan Validasi</h2>
+<p>Getter dan setter dapat digunakan untuk menambahkan validasi agar data yang dimasukkan sesuai aturan.</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+// Nama  : Marsya Dwi Lintang
+// NIM   : 251410028
+// Kelas : SI2A
+  
+class Produk {
+  String _nama;
+  double _harga;
+
+  Produk(this._nama, this._harga);
+
+  String get nama => _nama;
+  double get harga => _harga;
+
+  set nama(String value) {
+    if (value.length >= 3) {
+      _nama = value;
+    } else {
+      print('Nama minimal 3 karakter');
+    }
+  }
+
+  set harga(double value) {
+    if (value > 0) {
+      _harga = value;
+    } else {
+      print('Harga harus lebih besar dari 0');
+    }
+  }
+}
+
+void main() {
+  var produk1 = Produk('Monitor Samsung', 5500.0);
+
+  print(produk1.nama);
+  print(produk1.harga);
+
+  produk1.nama = 'Keyboard Mekanik';
+  produk1.harga = 6200.0;
+
+  print(produk1.nama);
+  print(produk1.harga);
+
+  produk1.nama = 'TV';
+  produk1.harga = -100;
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/f7092a32305dd71a0c3bc7877d161677?run=true')">Lihat DartPad</button>
+</div>
+
+<div class="card">
+<h2>Praktik 2:Enkapsulasi Lengkap</h2>
+<p>Program ini membuat class User dengan field private (_username, _password, _email). 
+Data diakses menggunakan getter dan setter. Setter memiliki validasi seperti username minimal 5 karakter, password minimal 8 karakter,
+dan email harus mengandung @, sehingga data lebih aman dan terkontrol.</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+// Nama  : Marsya Dwi Lintang
+// NIM   : 251410028
+// Kelas : SI2A
+
+class User {
+  String _username;
+  String _password;
+  String _email;
+  
+  User(this._username, this._password, this._email);
+
+  String get username => _username;
+  String get password => _password;
+  String get email => _email;
+
+  set username(String value) {
+    if (value.length >= 5) {
+      _username = value;
+    } else {
+      print("Username minimal 5 karakter");
+    }
+
+  }
+
+  set password(String value) {
+    if (value.length >= 8) {
+      _password = value;
+    } else {
+      print("Password minimal 8 karakter");
+    }
+
+  }
+
+  set email(String value) {
+    if (value.contains("@")) {
+      _email = value;
+    } else {
+      print("Email harus mengandung '@'");
+
+    }
+
+  }
+
+}
+
+void main() {
+  var user1 = User("marsya123", "password123", "marsya@email.com");
+  print("Username: ${user1.username}");
+  print("Password: ${user1.password}");
+  print("Email: ${user1.email}");
+  print("\n--- Update Data ---");
+
+  user1.username = "lintanggg";
+  user1.password = "12345678";
+  user1.email = "lintang@gmail.com";
+  
+  print("Username baru: ${user1.username}");
+  print("Password baru: ${user1.password}");
+  print("Email baru: ${user1.email}");
+
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/e7f78f03419fd925fda71f1e078ab385?run=true')">Lihat DartPad</button>
+</div>
+
+<div class="card">
+<h2>8. Encapsulation (Login System)</h2>
+<p>Encapsulation adalah konsep OOP yang membungkus data dan method dalam satu class serta membatasi akses langsung ke data tersebut.</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+// Nama  : Marsya Dwi Lintang
+// NIM   : 251410028
+// Kelas : SI2A
+
+class User {
+  String _username;
+  String _password;
+
+  User(this._username, this._password);
+
+  String get username => _username;
+
+  bool login(String username, String password) {
+    return _username == username && _password == password;
+  }
+
+  void gantiPassword(String lama, String baru) {
+    if (_password == lama) {
+      if (baru.length >= 8) {
+        _password = baru;
+        print('Password berhasil diubah');
+      } else {
+        print('Password minimal 8 karakter');
+      }
+    } else {
+      print('Password lama salah');
+    }
+  }
+}
+
+void main() {
+  final user1 = User('admin_user', 'password0443');
+
+  if (user1.login('admin_user', 'password0443')) {
+    print('Login berhasil');
+  }
+
+  user1.gantiPassword('password0443', 'newPassword456');
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/32a23520da0534cdb9edc41e81b2514e?run=true')">Lihat DartPad</button>
+</div>
+
+<div class="card">
+<h2>Kesimpulan</h2>
+<p>Dari praktikum ini dapat disimpulkan bahwa konsep Object Oriented Programming (OOP) dalam Dart membantu membuat program lebih terstruktur dan aman. 
+Penggunaan constructor memudahkan pembuatan objek dengan berbagai cara. Enkapsulasi digunakan untuk melindungi data dengan field private serta mengatur akses melalui getter dan setter. 
+Selain itu, pembuatan class seperti RekeningBank menunjukkan bagaimana objek dapat digunakan untuk mensimulasikan proses nyata seperti transaksi deposit, penarikan, dan pengecekan saldo dengan validasi agar data tetap aman.</p>
+</div>
+
+<div class="card">
+<h2>Bonus 3:Class Rekening Bank</h2>
+<p>Program ini membuat class RekeningBank dengan field private _nomorRekening dan _saldo.
+Class ini memiliki method deposit(), tarik(), dan cekSaldo() untuk melakukan transaksi. Program juga memiliki validasi agar saldo tidak menjadi negatif saat melakukan penarikan.</p>
+<div class="card">
+<div class="code-box">
+
+<h3>DART SOURCE CODE</h3>
+
+<pre>
+// Nama  : Marsya Dwi Lintang
+// NIM   : 251410028
+// Kelas : SI2A
+
+class RekeningBank {
+
+  String _nomorRekening;
+  double _saldo;
+
+  RekeningBank(this._nomorRekening, this._saldo);
+
+  void cekSaldo() {
+    print("Nomor Rekening: $_nomorRekening");
+    print("Saldo saat ini: Rp $_saldo");
+  }
+
+  void deposit(double jumlah) {
+    if (jumlah > 0) {
+      _saldo += jumlah;
+      print("Deposit berhasil: Rp $jumlah");
+    } else {
+      print("Jumlah deposit harus lebih dari 0");
+    }
+  }
+
+  void tarik(double jumlah) {
+    if (jumlah > 0 && jumlah <= _saldo) {
+      _saldo -= jumlah;
+      print("Penarikan berhasil: Rp $jumlah");
+    } else {
+      print("Saldo tidak cukup atau jumlah tidak valid");
+    }
+  }
+
+}
+
+void main() {
+
+  RekeningBank rekening1 = RekeningBank("123456789", 1000000);
+
+  rekening1.cekSaldo();
+  rekening1.deposit(500000);
+  rekening1.tarik(300000);
+  rekening1.cekSaldo();
+
+}
+</pre>
+
+</div>
+
+</div>
+<button class="btn" onclick="openPopup('https://dartpad.dev/fb147075a4bad2ce51bb83f6e5a75ec9?run=true')">Lihat DartPad</button>
+</div>
+  
+  
+<!-- POPUP -->
+
+<div id="popup" class="popup">
+<div class="popup-content">
+<span class="close" onclick="closePopup()">×</span>
+<iframe id="dartFrame"></iframe>
+</div>
+</div>
+
+<script>
+
+function openPopup(link){
+document.getElementById("popup").style.display="flex";
+document.getElementById("dartFrame").src=link;
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+document.getElementById("dartFrame").src="";
+}
+
+</script>
+
+</body>
+</html>
